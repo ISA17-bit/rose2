@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#17121b">
 <meta name="description" content="A peaceful little world where a rose blooms.">
+<link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.png" type="image/png">
 <link rel="apple-touch-icon" href="./icon.png">
 <title>A Rose in Bloom</title>
@@ -2504,6 +2505,16 @@ addEventListener('resize',()=>{
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(reg => console.log("Rose 2 SW registered:", reg.scope))
+      .catch(err => console.error("Rose 2 SW failed:", err));
+  });
+}
 </script>
 
 </body>
